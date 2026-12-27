@@ -1,4 +1,4 @@
-# Bengkel 3D Trial
+# Bengkel 3D Demo
 
 Versi uji coba untuk developer. Bisa berubah atau rusak sewaktu-waktu.
 

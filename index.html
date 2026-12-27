@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <link rel="icon" href="data:,">
-  <title>Bengkel 3D Trial</title>
+  <title>Bengkel 3D DEMO</title>
   <style>
     html, body { margin: 0; height: 100%; background: #0d0d0f; color: #f7f0d6; font-family: system-ui, sans-serif; overflow: hidden; }
     canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: none; touch-action: none; }
@@ -21,15 +21,15 @@
   <canvas id="unity-canvas" tabindex="-1"></canvas>
   <button id="penuh" hidden>Layar penuh</button>
   <div id="muat">
-    <h1>Bengkel 3D Trial</h1>
+    <h1>Bengkel 3D DEMO</h1>
     <progress id="bar" max="1" value="0" aria-label="Memuat game"></progress>
     <p id="ket" role="status">Memuat game...</p>
   </div>
-  <script src="Build/WebTrial.loader.js"></script>
+  <script src="Build/ItchDemo.loader.js"></script>
   <script>
     const el = id => document.getElementById(id);
-    window.BAGIAN = { jumlah: 3, total: 127341793, versi: "D1059D574981" };
-    const DATA = "Build/WebTrial.data.unityweb";
+    window.BAGIAN = { jumlah: 3, total: 127398136, versi: "5534CD6DF0FB" };
+    const DATA = "Build/ItchDemo.data.unityweb";
     const VERSI = window.BAGIAN ? "?" + BAGIAN.versi : "";
     // Data dipecah saat build (BuatWeb.Pecah); diunduh sekali, disimpan di browser, dan dipakai lagi sampai versinya berubah.
     async function ambilData() {
@@ -70,11 +70,11 @@
     ambilData().then(dataUrl => createUnityInstance(el("unity-canvas"), {
       dataUrl,
       cacheControl: url => url.startsWith("blob:") ? "no-store" : VERSI ? "immutable" : "must-revalidate", // blob: bagiannya sudah disimpan di atas
-      frameworkUrl: "Build/WebTrial.framework.js.unityweb" + VERSI,
-      codeUrl: "Build/WebTrial.wasm.unityweb" + VERSI,
+      frameworkUrl: "Build/ItchDemo.framework.js.unityweb" + VERSI,
+      codeUrl: "Build/ItchDemo.wasm.unityweb" + VERSI,
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
-      productName: "Bengkel 3D Trial",
+      productName: "Bengkel 3D DEMO",
       productVersion: "0.1.0",
       devicePixelRatio: Math.min(window.devicePixelRatio, 1.5), // layar rapat piksel terlalu berat
     }, p => { el("bar").value = Math.max(el("bar").value, window.BAGIAN ? 0.7 + 0.3 * p : p); if (p >= 0.9) el("ket").textContent = "Menyiapkan bengkel..."; }))
