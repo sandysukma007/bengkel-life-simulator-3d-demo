@@ -28,7 +28,7 @@
   <script src="Build/ItchDemo.loader.js"></script>
   <script>
     const el = id => document.getElementById(id);
-    window.BAGIAN = { jumlah: 3, total: 127398136, versi: "5534CD6DF0FB" };
+    window.BAGIAN = { jumlah: 11, total: 151150626, potong: 16777216, mentah: 181889576, versi: "D581F6755C24" };
     const DATA = "Build/ItchDemo.data.unityweb";
     const VERSI = window.BAGIAN ? "?" + BAGIAN.versi : "";
     // Data dipecah saat build (BuatWeb.Pecah); diunduh sekali, disimpan di browser, dan dipakai lagi sampai versinya berubah.
@@ -41,35 +41,50 @@
         for (const k of await caches.keys()) if (k.startsWith(milik) && k !== nama) await caches.delete(k);
         return caches.open(nama);
       })().catch(() => null);
-      const bagian = await Promise.all(Array.from({ length: BAGIAN.jumlah }, async (_, i) => {
-        const alamat = DATA + "." + i + "?" + BAGIAN.versi;
-        const ada = await lemari?.match(alamat).then(r => r?.blob()).catch(() => null);
-        if (ada) { masuk += ada.size; el("bar").value = 0.7 * masuk / BAGIAN.total; return ada; }
-        el("ket").textContent = "Mengunduh game. Cukup sekali, berikutnya langsung main.";
-        for (let coba = 1; ; coba++) { // koneksi putus di tengah jalan: potongan itu saja yang diulang
-          let dapat = 0;
-          try {
-            const r = await fetch(alamat);
-            if (!r.ok) throw new Error("bagian " + i + ": " + r.status);
-            const isi = [], baca = r.body.getReader();
-            for (let q; !(q = await baca.read()).done;) { isi.push(q.value); dapat += q.value.length; masuk += q.value.length; el("bar").value = 0.7 * masuk / BAGIAN.total; }
-            const utuh = new Blob(isi); // Content-Length tidak bisa dicocokkan: GitHub mengompres ulang; jumlah totalnya dicek di bawah
-            await lemari?.put(alamat, new Response(utuh)).catch(() => {}); // penyimpanan penuh: tetap main
-            return utuh;
-          } catch (e) {
-            masuk -= dapat;
-            if (coba === 5) throw e;
-            await new Promise(s => setTimeout(s, 1500 * coba));
+      const data = new Uint8Array(BAGIAN.mentah);
+      let giliran = 0;
+      const jalur = async () => { // tiga jalur saja: potongan yang menunggu tidak menumpuk di memori HP
+        for (let i; (i = giliran++) < BAGIAN.jumlah;) {
+          const alamat = DATA + "." + i + "?" + BAGIAN.versi;
+          for (let coba = 1; ; coba++) { // koneksi putus atau simpanan rusak: potongan itu saja yang diulang
+            let dapat = 0;
+            const maju = n => { dapat += n; masuk += n; el("bar").value = 0.7 * masuk / BAGIAN.total; };
+            try {
+              let paket = await lemari?.match(alamat).then(r => r?.blob()).catch(() => null);
+              const baru = !paket;
+              if (baru) {
+                el("ket").textContent = "Mengunduh game. Cukup sekali, berikutnya langsung main.";
+                const r = await fetch(alamat);
+                if (!r.ok) throw new Error("bagian " + i + ": " + r.status);
+                const isi = [], baca = r.body.getReader();
+                for (let q; !(q = await baca.read()).done;) { isi.push(q.value); maju(q.value.length); }
+                paket = new Blob(isi);
+              } else maju(paket.size);
+              const awal = new Uint8Array(await paket.slice(0, 2).arrayBuffer());
+              const gzip = awal[0] === 0x1f && awal[1] === 0x8b; // server bisa saja sudah membongkarnya
+              const isi = new Uint8Array(await (gzip ? new Response(paket.stream().pipeThrough(new DecompressionStream("gzip"))) : paket).arrayBuffer());
+              if (isi.length !== Math.min(BAGIAN.potong, BAGIAN.mentah - i * BAGIAN.potong)) throw new Error("bagian " + i + " tidak lengkap");
+              data.set(isi, i * BAGIAN.potong);
+              if (baru) await lemari?.put(alamat, new Response(paket)).catch(() => {}); // penyimpanan penuh: tetap main
+              break;
+            } catch (e) {
+              masuk -= dapat;
+              await lemari?.delete(alamat).catch(() => {});
+              if (coba === 5) throw e;
+              await new Promise(s => setTimeout(s, 1500 * coba));
+            }
           }
         }
-      }));
-      const utuh = new Blob(bagian);
-      if (utuh.size !== BAGIAN.total) { await caches.delete(nama).catch(() => {}); throw new Error("unduhan tidak lengkap"); }
-      return URL.createObjectURL(utuh);
+      };
+      await Promise.all([jalur(), jalur(), jalur()]);
+      // Loader Unity hanya menerima alamat: fetch ke alamat ini dijawab langsung dari memori, tanpa salinan kedua.
+      const ambil = window.fetch;
+      window.fetch = (u, o) => u === "blob:data" ? Promise.resolve({ headers: new Headers(), arrayBuffer: async () => data.buffer }) : ambil(u, o);
+      return "blob:data";
     }
     ambilData().then(dataUrl => createUnityInstance(el("unity-canvas"), {
       dataUrl,
-      cacheControl: url => url.startsWith("blob:") ? "no-store" : VERSI ? "immutable" : "must-revalidate", // blob: bagiannya sudah disimpan di atas
+      cacheControl: url => url.startsWith("blob:") ? "no-store" : VERSI ? "immutable" : "must-revalidate", // blob:data sudah disimpan per potongan di atas
       frameworkUrl: "Build/ItchDemo.framework.js.unityweb" + VERSI,
       codeUrl: "Build/ItchDemo.wasm.unityweb" + VERSI,
       streamingAssetsUrl: "StreamingAssets",
