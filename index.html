@@ -30,7 +30,7 @@
     const el = id => document.getElementById(id);
     const EN = !/^id\b/i.test(navigator.language || ""), kata = (id, en) => EN ? en : id; // sama dengan pilihan awal di dalam game
     if (EN) { document.documentElement.lang = "en"; el("penuh").textContent = "Fullscreen"; el("ket").textContent = "Loading game..."; el("bar").ariaLabel = "Loading game"; }
-    window.BAGIAN = { jumlah: 12, total: 157936051, potong: 16777216, mentah: 189492638, versi: "34EF196D447B" };
+    window.BAGIAN = { jumlah: 12, total: 160532784, potong: 16777216, mentah: 192681887, versi: "0966011FEF80" };
     const DATA = "Build/ItchDemo.data.unityweb";
     const VERSI = window.BAGIAN ? "?" + BAGIAN.versi : "";
     // Data dipecah saat build (BuatWeb.Pecah); diunduh sekali, disimpan di browser, dan dipakai lagi sampai versinya berubah.
