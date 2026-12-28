@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta name="robots" content="noindex">
+<head><meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <link rel="icon" href="data:,">
@@ -30,7 +29,7 @@
     const el = id => document.getElementById(id);
     const EN = !/^id\b/i.test(navigator.language || ""), kata = (id, en) => EN ? en : id; // sama dengan pilihan awal di dalam game
     if (EN) { document.documentElement.lang = "en"; el("penuh").textContent = "Fullscreen"; el("ket").textContent = "Loading game..."; el("bar").ariaLabel = "Loading game"; }
-    window.BAGIAN = { jumlah: 12, total: 160532784, potong: 16777216, mentah: 192681887, versi: "0966011FEF80" };
+    window.BAGIAN = { jumlah: 12, total: 161059305, potong: 16777216, mentah: 193286358, versi: "2BBE91ABB388" };
     const DATA = "Build/ItchDemo.data.unityweb";
     const VERSI = window.BAGIAN ? "?" + BAGIAN.versi : "";
     // Data dipecah saat build (BuatWeb.Pecah); diunduh sekali, disimpan di browser, dan dipakai lagi sampai versinya berubah.
