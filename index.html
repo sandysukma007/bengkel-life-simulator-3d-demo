@@ -12,7 +12,7 @@
     #muat h1 { margin: 0; font-size: 40px; color: #f2c254; }
     #muat p { margin: 0; max-width: 32em; line-height: 1.5; }
     progress { width: min(420px, 80vw); height: 14px; accent-color: #f2c254; }
-    #penuh { position: fixed; left: 8px; bottom: 8vh; opacity: .55; background: #1c1c20; color: inherit; border: 1px solid #555; border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+    #penuh { position: fixed; left: 50%; top: 4px; transform: translateX(-50%); opacity: .55; background: #1c1c20; color: inherit; border: 1px solid #555; border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
     #penuh:hover, #penuh:focus-visible { opacity: 1; }
   </style>
 </head>
@@ -29,8 +29,14 @@
     const el = id => document.getElementById(id);
     const EN = !/^id\b/i.test(navigator.language || ""), kata = (id, en) => EN ? en : id; // sama dengan pilihan awal di dalam game
     if (EN) { document.documentElement.lang = "en"; el("penuh").textContent = "Fullscreen"; el("ket").textContent = "Loading game..."; el("bar").ariaLabel = "Loading game"; }
-    window.BAGIAN = { jumlah: 12, total: 161059305, potong: 16777216, mentah: 193286358, versi: "2BBE91ABB388" };
-    const DATA = "Build/ItchDemo.data.unityweb";
+    window.BAGIAN = { jumlah: 15, total: 193927655, potong: 16777216, mentah: 235287951, versi: "E0D99F03AD9B" }; window.BAGIAN_HP = { jumlah: 17, total: 234221331, potong: 16777216, mentah: 276942749, versi: "12A01F905BDF" };
+    let DATA = "Build/ItchDemo.data.unityweb";
+    // HP tidak mengenal tekstur DXT milik laptop: tanpa paket ASTC semuanya dibongkar mentah dan memorinya habis.
+    if (window.BAGIAN_HP) {
+      const g = document.createElement("canvas").getContext("webgl2");
+      if (g && !g.getExtension("WEBGL_compressed_texture_s3tc") && g.getExtension("WEBGL_compressed_texture_astc")) { window.BAGIAN = BAGIAN_HP; DATA = DATA.replace(".data.", ".hp.data."); }
+      g?.getExtension("WEBGL_lose_context")?.loseContext();
+    }
     const VERSI = window.BAGIAN ? "?" + BAGIAN.versi : "";
     // Data dipecah saat build (BuatWeb.Pecah); diunduh sekali, disimpan di browser, dan dipakai lagi sampai versinya berubah.
     async function ambilData() {
