@@ -13,13 +13,13 @@
     #muat h1 { margin: 0; font-size: 40px; color: #f2c254; }
     #muat p { margin: 0; max-width: 32em; line-height: 1.5; }
     progress { width: min(420px, 80vw); height: 14px; accent-color: #f2c254; }
-    #penuh { position: fixed; left: 50%; top: 4px; transform: translateX(-50%); opacity: .55; background: #1c1c20; color: inherit; border: 1px solid #555; border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+    #penuh { position: fixed; left: 50%; top: 4px; transform: translateX(-50%); opacity: .55; background: #1c1c20; color: inherit; border: 1px solid #555; border-radius: 6px; padding: 5px 9px; line-height: 0; cursor: pointer; }
     #penuh:hover, #penuh:focus-visible { opacity: 1; }
   </style>
 </head>
 <body>
   <canvas id="unity-canvas" tabindex="-1"></canvas>
-  <button id="penuh" hidden>Layar penuh</button>
+  <button id="penuh" title="Layar penuh" aria-label="Layar penuh" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg></button> <!-- ikon, bukan tulisan: bahasa di dalam game bisa diganti -->
   <div id="muat">
     <h1>Bengkel 3D DEMO</h1>
     <progress id="bar" max="1" value="0" aria-label="Memuat game"></progress>
@@ -29,8 +29,8 @@
   <script>
     const el = id => document.getElementById(id);
     const EN = !/^id\b/i.test(navigator.language || ""), kata = (id, en) => EN ? en : id; // sama dengan pilihan awal di dalam game
-    if (EN) { document.documentElement.lang = "en"; el("penuh").textContent = "Fullscreen"; el("ket").textContent = "Loading game..."; el("bar").ariaLabel = "Loading game"; }
-    window.BAGIAN = { jumlah: 15, total: 198213093, potong: 16777216, mentah: 240167649, versi: "0C99E51BF7ED" }; window.BAGIAN_HP = { jumlah: 17, total: 239308587, potong: 16777216, mentah: 282324081, versi: "0D890DE1FED1" };
+    if (EN) { document.documentElement.lang = "en"; el("penuh").title = el("penuh").ariaLabel = "Fullscreen"; el("ket").textContent = "Loading game..."; el("bar").ariaLabel = "Loading game"; }
+    window.BAGIAN = { jumlah: 14, total: 192839032, potong: 16777216, mentah: 234090170, versi: "50F45D6C15A7" }; window.BAGIAN_HP = { jumlah: 17, total: 232522579, potong: 16777216, mentah: 275299071, versi: "44CBE22048ED" };
     let DATA = "Build/ItchDemo.data.unityweb";
     // HP tidak mengenal tekstur DXT milik laptop: tanpa paket ASTC semuanya dibongkar mentah dan memorinya habis.
     if (window.BAGIAN_HP) {
