@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head><meta name="robots" content="noindex">
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <link rel="icon" href="data:,">
@@ -29,7 +30,7 @@
     const el = id => document.getElementById(id);
     const EN = !/^id\b/i.test(navigator.language || ""), kata = (id, en) => EN ? en : id; // sama dengan pilihan awal di dalam game
     if (EN) { document.documentElement.lang = "en"; el("penuh").textContent = "Fullscreen"; el("ket").textContent = "Loading game..."; el("bar").ariaLabel = "Loading game"; }
-    window.BAGIAN = { jumlah: 15, total: 193928501, potong: 16777216, mentah: 235288059, versi: "199867C0BA0C" }; window.BAGIAN_HP = { jumlah: 17, total: 234221254, potong: 16777216, mentah: 276942648, versi: "039AB4AF6755" };
+    window.BAGIAN = { jumlah: 15, total: 198213093, potong: 16777216, mentah: 240167649, versi: "0C99E51BF7ED" }; window.BAGIAN_HP = { jumlah: 17, total: 239308587, potong: 16777216, mentah: 282324081, versi: "0D890DE1FED1" };
     let DATA = "Build/ItchDemo.data.unityweb";
     // HP tidak mengenal tekstur DXT milik laptop: tanpa paket ASTC semuanya dibongkar mentah dan memorinya habis.
     if (window.BAGIAN_HP) {
