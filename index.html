@@ -30,7 +30,7 @@
     const el = id => document.getElementById(id);
     const EN = !/^id\b/i.test(navigator.language || ""), kata = (id, en) => EN ? en : id; // sama dengan pilihan awal di dalam game
     if (EN) { document.documentElement.lang = "en"; el("penuh").title = el("penuh").ariaLabel = "Fullscreen"; el("ket").textContent = "Loading game..."; el("bar").ariaLabel = "Loading game"; }
-    window.BAGIAN = { jumlah: 15, total: 194481668, potong: 16777216, mentah: 235976175, versi: "1487617D9907" }; window.BAGIAN_HP = { jumlah: 17, total: 234940086, potong: 16777216, mentah: 277783797, versi: "BD0A12B498A9" };
+    window.BAGIAN = { jumlah: 15, total: 194485689, potong: 16777216, mentah: 235998533, versi: "387C61B49C5F" }; window.BAGIAN_HP = { jumlah: 17, total: 234946474, potong: 16777216, mentah: 277812267, versi: "5624915CB606" };
     let DATA = "Build/ItchDemo.data.unityweb";
     // HP tidak mengenal tekstur DXT milik laptop: tanpa paket ASTC semuanya dibongkar mentah dan memorinya habis.
     if (window.BAGIAN_HP) {
